@@ -1,0 +1,85 @@
+﻿<Window x:Class="VideoPlayer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Avril Media Player" Height="500" Width="900"
+        Background="#050505" WindowStartupLocation="CenterScreen">
+
+    <Grid x:Name="GridRoot">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Menu x:Name="mainMenu" Grid.Row="0" Background="{DynamicResource MenuBackground}" Foreground="{DynamicResource TextColor}" Padding="2">
+            <MenuItem Header="Media" >
+                <MenuItem Header="Open File..." Click="Open_Click" />
+                <MenuItem Header="Exit" Click="Close_Click"/>
+            </MenuItem>
+
+            <MenuItem Header="View">
+                <MenuItem x:Name="menuDark" Header="Dark Mode" IsCheckable="True" IsChecked="True" Click="DarkMode_Click"/>
+                <MenuItem x:Name="menuLight" Header="Light Mode" IsCheckable="True" IsChecked="False" Click="LightMode_Click"/>
+            </MenuItem>
+            <MenuItem Header="Playback">
+                <MenuItem Header="Play" Click="PlayPause_Click"/>
+                <MenuItem Header="Stop" Click="Stop_Click"/>
+                <MenuItem Header="Next" Click="Next_Click"/>
+                <MenuItem Header="Previous" Click="Previous_Click"/>
+            </MenuItem>
+            <MenuItem Header="Audio"/>
+            <MenuItem Header="Video"/>
+            <MenuItem Header="Subtitle"/>
+            <MenuItem Header="Tools"/>
+            <MenuItem Header="View"/>
+            <MenuItem Header="Help"/>
+        </Menu>
+        
+
+        <Grid Grid.Row="1">
+            <MediaElement Name="mediaPlayer" LoadedBehavior="Manual" UnloadedBehavior="Stop" Stretch="Uniform" />
+
+            <Grid x:Name="ControlBar" VerticalAlignment="Bottom">
+                <Grid.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="Transparent" Offset="0"/>
+                        <GradientStop Color="#CC000000" Offset="1"/>
+                    </LinearGradientBrush>
+                </Grid.Background>
+
+                <StackPanel Margin="20,10,20,20">
+                <Slider Name="progressBar" Style="{StaticResource ModernSlider}" Margin="0,0,0,10"
+                            PreviewMouseDown="progressBar_PreviewMouseDown" PreviewMouseUp="progressBar_PreviewMouseUp"
+                            ValueChanged="ProgressBar_ValueChanged" Focusable="False"/>
+
+                <Grid>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                        <Button Style="{StaticResource IconButton}" Content="&#xE8B7;" Click="Open_Click" ToolTip="Open File"/>
+
+                        <Button Style="{StaticResource IconButton}" Content="&#xE892;" Click="Previous_Click" ToolTip="Previous"/>
+
+                        <Button x:Name="btnPlayPause" 
+            Style="{StaticResource IconButton}" 
+            Content="&#xE768;" 
+            Click="PlayPause_Click" 
+            ToolTip="Play/Pause (Space)"/>
+
+                        <Button Style="{StaticResource IconButton}" Content="&#xE893;" Click="Next_Click" ToolTip="Next"/>
+
+                        <Button Style="{StaticResource IconButton}" Content="&#xE71A;" Click="Stop_Click" Margin="5"/>
+
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,5,0">
+                            <Button x:Name="btnMute" Style="{StaticResource IconButton}" Content="&#xE995;" FontSize="16" Width="35" Click="Mute_Click"/>
+                            <Slider Name="volumeSlider" Style="{StaticResource ModernSlider}" Width="100" 
+                                        Minimum="0" Maximum="1" Value="0.5" ValueChanged="VolumeSlider_ValueChanged" Focusable="False"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Style="{StaticResource IconButton}" Content="&#xE740;" Click="Fullscreen_Click"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Grid>
+        </Grid>
+    </Grid>
+</Window>
